@@ -1,0 +1,145 @@
+/* ==========================================================
+   Motion · Case Barte "NÃO AUTORIZADO"
+   Só transform e opacity nas animações. Sem JS, tudo aparece.
+   ========================================================== */
+
+/* Slides empilhados pra transição cruzada de 350 ms */
+main > .slide { grid-area: 1 / 1; }
+.slide.leaving { display: block; z-index: 0; pointer-events: none; }
+.slide.active { z-index: 1; }
+
+/* Revelações: escondidas só quando o motion.js está ativo.
+   visibility mantém o espaço, então não há layout shift. */
+html.mo .slide [data-b]:not(.on) { opacity: 0; visibility: hidden; }
+
+/* Estado instantâneo (voltar slide/revelação): sem transição */
+.slide.inst, .slide.inst * { transition: none !important; }
+
+/* ---------- Slide 01 · JAMAIS com marca-texto do DS ---------- */
+.mark {
+  background-image: linear-gradient(var(--rosa-claro), var(--rosa-claro));
+  background-repeat: no-repeat;
+  background-position: 0 86%;
+  background-size: 0% 28%;
+  transition: background-size .55s cubic-bezier(.215,.61,.355,1) .3s;
+}
+.mark.on { background-size: 100% 28%; }
+
+/* ---------- Slide 02 · primeira frase recua ---------- */
+.dim1 { transition: color .6s cubic-bezier(.215,.61,.355,1); }
+.slide[data-k="1"] .dim1, .slide[data-k="2"] .dim1 { color: var(--cinza-claro); }
+
+/* ---------- Slide 03 · orçamento ---------- */
+.budget .total { font-weight: 500; }
+.budget [data-count] { font-variant-numeric: tabular-nums; }
+
+/* ---------- Slide 04 · luz de cena + câmera lenta ---------- */
+.hero-slot { overflow: hidden; }
+.slide.active .lit { animation: lit 1.8s cubic-bezier(.215,.61,.355,1) both, kb 10s cubic-bezier(.33,0,.2,1) .2s both; }
+@keyframes lit { from { opacity: .25; } to { opacity: 1; } }
+@keyframes kb { from { transform: scale(1); } to { transform: scale(1.035); } }
+.slide.pink .hero-slot { background: var(--noite); }
+
+/* ---------- Slide 05 · painel de casting ---------- */
+.sgrid img { position: relative; transition: transform .35s cubic-bezier(.215,.61,.355,1); }
+@media (hover: hover) and (pointer: fine) {
+  .sgrid img:hover { transform: scale(1.045); z-index: 2; }
+}
+
+/* ---------- Slide 06 · modo cinema ---------- */
+.filme { position: relative; z-index: 3; transition: transform .55s cubic-bezier(.215,.61,.355,1); transform-origin: center; }
+.cine-veil {
+  position: absolute; inset: 0; z-index: 2; background: var(--noite);
+  opacity: 0; pointer-events: none; transition: opacity .5s cubic-bezier(.215,.61,.355,1);
+}
+.slide.cine .cine-veil { opacity: .96; pointer-events: auto; cursor: zoom-out; }
+
+/* ---------- Slides 07 e 12 · linha de progressão ---------- */
+.steps.board, .steps.chainr { position: relative; }
+.chain {
+  position: absolute; left: 0; right: 0; top: -1.1cqw; height: .16cqw; min-height: 2px;
+  background: var(--rosa); transform-origin: left center; pointer-events: none;
+}
+.slide.active .chain.draw { animation: draw 1.3s cubic-bezier(.215,.61,.355,1) .15s both; }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.chain.step { transform: scaleX(var(--p, 1)); transition: transform .6s cubic-bezier(.215,.61,.355,1); }
+.steps.board article { cursor: pointer; transition: border-color .3s, box-shadow .3s; }
+.steps.board article.act { border-color: var(--rosa); box-shadow: inset 0 0 0 1px var(--rosa); }
+.steps article.hot.on { background: var(--rosa); border-color: var(--rosa); color: #fff; transition: background-color .3s, color .3s; }
+.steps article.hot.on small { color: #fff; }
+
+/* ---------- Slide 09 · troca de peça ---------- */
+.n50 { color: var(--rosa); font-weight: 400; font-variant-numeric: tabular-nums; }
+.pills { display: flex; flex-wrap: wrap; gap: .6cqw; margin: 1.4cqw 0 0; }
+.pills button {
+  background: transparent; color: var(--grafite); border: 1px solid var(--areia);
+  border-radius: var(--raio-pilula); padding: .45cqw 1.05cqw; font-size: 1cqw; line-height: 1.2;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.pills button:hover { background: var(--areia); }
+.pills button.on { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+.pills button:focus-visible { outline: 2px solid var(--vinho); outline-offset: 2px; }
+
+/* ---------- Slide 10 · LinkedIn ---------- */
+.li-n { font-weight: inherit; font-variant-numeric: tabular-nums; }
+.li-c.cade .li-bub { transition: box-shadow .5s, background-color .5s; }
+.li-c.cade.glow .li-bub { background: var(--rosa-bruma); box-shadow: 0 0 0 2px var(--rosa); }
+
+/* ---------- Slide 11 · rede ---------- */
+.dist { display: grid; grid-template-columns: 1fr 38cqw; gap: 3cqw; align-items: center; margin: .6cqw 0 .4cqw; }
+.dist .controls { margin: 0; gap: 1.6cqw 3cqw; }
+.net { margin: 0; }
+.net canvas { display: block; width: 100%; aspect-ratio: 960 / 440; }
+.net figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: .4cqw 1.4cqw; font-size: .85cqw; color: var(--vinho-texto-claro); margin-top: .3cqw; }
+.net figcaption i { display: inline-block; width: .7cqw; height: .7cqw; border-radius: 50%; margin-right: .4cqw; vertical-align: middle; }
+.net .d0 { background: var(--rosa); }
+.net .d1 { background: var(--fundo-claro); }
+.net .d2 { background: var(--vinho-texto); }
+.net .d3 { background: var(--rosa-vivo); }
+.dark .stats strong { font-variant-numeric: tabular-nums; }
+.slide.dark .stats strong { font-size: 4.4cqw; }
+
+/* ---------- Barra de controle (fora da composição) ---------- */
+.nav { position: relative; }
+#prog { position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: var(--rosa); transform-origin: left; transform: scaleX(0); transition: transform .35s cubic-bezier(.215,.61,.355,1); }
+#builds { display: inline-flex; gap: 4px; min-width: 0; }
+#builds b { width: 5px; height: 5px; border-radius: 50%; background: #ffffff40; }
+#builds b.d { background: var(--rosa); }
+#counter { font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
+.nav-x { display: inline-flex; gap: 6px; margin-left: 10px; }
+.nav-x button { background: transparent; border-color: #ffffff30; color: #ffffffb0; font-size: 12px; padding: 6px 11px; }
+.nav-x button:hover { background: #ffffff14; }
+.nav-x button[aria-pressed="true"] { border-color: var(--rosa); color: #fff; }
+#ensaio {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 12px; line-height: 1.35; color: #ffffffd0; font-variant-numeric: tabular-nums; max-width: 30vw;
+}
+#ensaio b { color: #fff; font-weight: 600; }
+#ensaio .over { color: var(--rosa-vivo); }
+#toast {
+  position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 20;
+  background: var(--vinho); color: #fff; border: 1px solid var(--rosa); border-radius: 200px;
+  padding: 7px 14px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+#toast.show { opacity: 1; }
+@media (max-width: 900px) { .nav-x, #builds { display: none; } #ensaio { display: none; } }
+
+/* ---------- Acessibilidade e impressão ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .slide.active .lit, .slide.active .chain.draw { animation: none; }
+  .mark, .dim1, .chain.step, .sgrid img, .filme, .cine-veil, #prog { transition: none; }
+}
+@media print {
+  html.mo .slide [data-b] { opacity: 1 !important; visibility: visible !important; }
+  .slide.active .lit, .slide.active .chain.draw, .lit { animation: none !important; transform: none !important; opacity: 1 !important; }
+  .chain.step { transform: none !important; }
+  .mark { background-size: 100% 28%; }
+  .cine-veil, #ensaio, #toast, .pills { display: none !important; }
+  .filme { transform: none !important; }
+  .slide.leaving { display: block; }
+}
+
+/* slide 09: espaço pras pílulas sem encostar no rodapé */
+.slide:nth-child(9) .quote { margin: 1.1cqw 0; }
+.slide:nth-child(9) .pills { margin-top: 1cqw; }
+.slide:nth-child(9) .fecho { margin-bottom: 1.1cqw; }
