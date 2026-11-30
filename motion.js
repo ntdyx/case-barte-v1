@@ -391,8 +391,8 @@ vids.forEach(v => {
       n50.forEach((e, j) => { e.dataset.count = '50'; countUp(e, 200 + j * 250, 900); });
     }
   };
-  s._max = 3;
-  s._labels = [, 'Camisa 10', 'Ícone da TV', 'Ex-presidente'];
+  s._max = 2;
+  s._labels = [, 'Camisa 10', 'Ícone da TV'];
   setV(0, false);
 })();
 
