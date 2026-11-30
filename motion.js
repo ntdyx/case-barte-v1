@@ -14,8 +14,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = ms => reduce ? 1 : ms;
 
 const slides = [...document.querySelectorAll('main > .slide')];
-const MAIN_LAST = 13;          // slide 14 fecha a narrativa
-const APX = 14;                // apêndice
+const MAIN_LAST = 14;          // slide 15 fecha a narrativa
+const APX = 15;                // apêndice
 const ROTEIRO = 6;             // slide 07
 const counter = document.getElementById('counter');
 const prog = document.getElementById('prog');
