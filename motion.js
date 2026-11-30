@@ -236,7 +236,7 @@ function next() {
   const c = CUSTOM[cur];
   if (c && c.beforeNext && c.beforeNext()) return;
   if (k < s._max) { k++; playStep(s, k); ui(); return; }
-  if (cur === MAIN_LAST || cur === APX) return;   // não vai sozinho pro apêndice
+  if (cur === MAIN_LAST || cur === slides.length - 1) return;   // não vai sozinho pro apêndice
   let n = cur + 1;
   if (n === ROTEIRO && skipRoteiro) n++;
   go(n, 'start');
@@ -259,8 +259,8 @@ window.show = n => go(n, 'start');
 /* ---------- interface ---------- */
 function ui() {
   const s = slides[cur];
-  counter.textContent = cur === APX ? 'Apêndice' : `${cur + 1} / ${MAIN_LAST + 1}`;
-  prog.style.transform = `scaleX(${cur === APX ? 1 : (cur + 1) / (MAIN_LAST + 1)})`;
+  counter.textContent = cur >= APX ? `Apêndice ${cur - APX + 1}/${slides.length - APX}` : `${cur + 1} / ${MAIN_LAST + 1}`;
+  prog.style.transform = `scaleX(${cur >= APX ? 1 : (cur + 1) / (MAIN_LAST + 1)})`;
   buildsEl.innerHTML = Array.from({ length: s._max }, (_, j) => `<b class="${j < k ? 'd' : ''}"></b>`).join('');
   if (ens) drawEnsaio();
 }
@@ -302,10 +302,10 @@ function drawEnsaio() {
   let nx = k < s._max ? (s._labels[k + 1] || 'Próxima revelação') : null;
   if (!nx) {
     if (cur === MAIN_LAST) nx = 'Fim. Apêndice só com A';
-    else if (cur === APX) nx = '—';
+    else if (cur >= APX) nx = cur < slides.length - 1 ? 'Apêndice · plano B' : '—';
     else { let n = cur + 1; if (n === ROTEIRO && skipRoteiro) n++; nx = 'Slide ' + String(n + 1).padStart(2, '0') + ' · ' + ((slides[n].querySelector('.eyebrow') || {}).textContent || ''); }
   }
-  ensEl.innerHTML = `<span class="${tot > 15 * 60000 ? 'over' : ''}"><b>${mmss(tot)}</b> / 15:00</span> · Slide <b>${cur === APX ? 'Apêndice' : String(cur + 1).padStart(2, '0')}</b> · ${mmss(now - slideT)}<br>Próximo: ${nx}`;
+  ensEl.innerHTML = `<span class="${tot > 15 * 60000 ? 'over' : ''}"><b>${mmss(tot)}</b> / 15:00</span> · Slide <b>${cur >= APX ? 'Apêndice' : String(cur + 1).padStart(2, '0')}</b> · ${mmss(now - slideT)}<br>Próximo: ${nx}`;
 }
 bEns.addEventListener('click', () => {
   ens = !ens; ensEl.hidden = !ens; bEns.setAttribute('aria-pressed', ens);
