@@ -63,7 +63,7 @@ html.mo .slide [data-b]:not(.on) { opacity: 0; visibility: hidden; }
 .slide.active .chain.draw { animation: draw 1.3s cubic-bezier(.215,.61,.355,1) .15s both; }
 @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .chain.step { transform: scaleX(var(--p, 1)); transition: transform .6s cubic-bezier(.215,.61,.355,1); }
-.slide:nth-child(7) .steps.board article { cursor: pointer; } .steps.board article { transition: border-color .3s, box-shadow .3s; }
+.slide[data-id="roteiro"] .steps.board article { cursor: pointer; } .steps.board article { transition: border-color .3s, box-shadow .3s; }
 .steps.board article.act { border-color: var(--rosa); box-shadow: inset 0 0 0 1px var(--rosa); }
 .steps article.hot.on { background: var(--rosa); border-color: var(--rosa); color: #fff; transition: background-color .3s, color .3s; }
 .steps article.hot.on small { color: #fff; }
@@ -140,9 +140,9 @@ html.mo .slide [data-b]:not(.on) { opacity: 0; visibility: hidden; }
 }
 
 /* slide 09: espaço pras pílulas sem encostar no rodapé */
-.slide:nth-child(9) .quote { margin: 1.1cqw 0; }
-.slide:nth-child(9) .pills { margin-top: 1cqw; }
-.slide:nth-child(9) .fecho { margin-bottom: 1.1cqw; }
+.slide[data-id="homenagem"] .quote { margin: 1.1cqw 0; }
+.slide[data-id="homenagem"] .pills { margin-top: 1cqw; }
+.slide[data-id="homenagem"] .fecho { margin-bottom: 1.1cqw; }
 
 /* slide 15: NÃO AUTORIZADO dá lugar ao AUTORIZADO? no mesmo lugar */
 .stamps { display: grid; justify-items: start; align-self: flex-start; }

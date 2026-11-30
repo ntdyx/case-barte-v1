@@ -16,7 +16,8 @@ const T = ms => reduce ? 1 : ms;
 const slides = [...document.querySelectorAll('main > .slide')];
 const MAIN_LAST = 14;          // slide 15 fecha a narrativa
 const APX = 15;                // apêndice
-const ROTEIRO = 6;             // slide 07
+const ID = id => slides.findIndex(s => s.dataset.id === id);
+const ROTEIRO = ID('roteiro'), FILME = ID('filme'), HOM = ID('homenagem'), DIST = ID('distribuicao'), CAD = ID('cadeia');
 const counter = document.getElementById('counter');
 const prog = document.getElementById('prog');
 const buildsEl = document.getElementById('builds');
@@ -325,7 +326,7 @@ vids.forEach(v => {
 
 /* ---------- 06 · modo cinema ---------- */
 (() => {
-  const s = slides[5], v = s.querySelector('video.filme'), veil = s.querySelector('.cine-veil');
+  const s = slides[FILME], v = s.querySelector('video.filme'), veil = s.querySelector('.cine-veil');
   if (!v || !veil) return;
   let on = false;
   const fit = () => {
@@ -344,7 +345,7 @@ vids.forEach(v => {
   addEventListener('resize', fit);
   document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
   window.MO_cineExit = () => { if (on) { v.pause(); exit(); return true; } return false; };
-  CUSTOM[5] = {
+  CUSTOM[FILME] = {
     step(kk) { if (kk === 1) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } },
     leave() { v.pause(); exit(); },
     beforeNext() { if (on && !v.ended) { v.pause(); exit(); } return false; },
@@ -363,7 +364,7 @@ vids.forEach(v => {
 
 /* ---------- 09 · troca de peça entre formatos ---------- */
 (() => {
-  const s = slides[8];
+  const s = slides[HOM];
   const trks = [...s.querySelectorAll('.slot.var .trk')];
   const pills = [...s.querySelectorAll('.pills button')];
   let v = 0;
@@ -384,7 +385,7 @@ vids.forEach(v => {
     setV(nv, true);
   }));
   const n50 = [...s.querySelectorAll('[data-count50]')];
-  CUSTOM[8] = {
+  CUSTOM[HOM] = {
     state(kk) { setV(kk, false); },
     step(kk) { setV(kk, true); },
     enter() {
@@ -490,7 +491,7 @@ vids.forEach(v => {
     if (logo.complete && logo.naturalWidth) { const w = 54, hh = w * (logo.naturalHeight / logo.naturalWidth || .4); ctx.drawImage(logo, c.x - w / 2, c.y - hh / 2, w, hh); }
   }
   window.MO_net = v => { params = v; sync(false); };
-  CUSTOM[10] = { enter() { sync(true); } };
+  CUSTOM[DIST] = { enter() { sync(true); } };
   // estado inicial (vale também pro PDF)
   params = [0, 1, 2, 3].map(j => +document.getElementById('r' + j).value);
   sync(false);
@@ -515,8 +516,8 @@ window.MO_num = (el, n) => {
 
 /* ---------- 12 · reação em cadeia ---------- */
 (() => {
-  const s = slides[11], ln = s.querySelector('.chain.step');
-  CUSTOM[11] = { state(kk) { if (ln) ln.style.setProperty('--p', kk / 4); } };
+  const s = slides[CAD], ln = s.querySelector('.chain.step');
+  CUSTOM[CAD] = { state(kk) { if (ln) ln.style.setProperty('--p', kk / 4); } };
 })();
 
 /* ---------- teclado ---------- */
@@ -554,8 +555,8 @@ document.addEventListener('keydown', e => {
 addEventListener('beforeprint', () => {
   clearTimers(); killAnims();
   slides.forEach(s => { resetCounts(s); setState(s, s._max); });
-  const c9 = CUSTOM[8]; if (c9) c9.state(0);
-  slides[11].querySelector('.chain.step')?.style.setProperty('--p', 1);
+  const c9 = CUSTOM[HOM]; if (c9) c9.state(0);
+  slides[CAD].querySelector('.chain.step')?.style.setProperty('--p', 1);
 });
 addEventListener('afterprint', () => { slides.forEach((s, j) => { if (j !== cur) setState(s, 0); }); instant(slides[cur], k); ui(); });
 
